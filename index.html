@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>INSTAGRAM FOLLOWERS</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1920&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    padding:20px;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    animation:float 8s infinite ease-in-out;
+    opacity:0.4;
+}
+
+.circle1{
+    width:250px;
+    height:250px;
+    background:#ff4280;
+    top:10%;
+    left:5%;
+}
+
+.circle2{
+    width:300px;
+    height:300px;
+    background:#00ffd5;
+    bottom:5%;
+    right:10%;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-40px);}
+}
+
+.main{
+    width:100%;
+    max-width:650px;
+    padding:40px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 0 40px rgba(255,66,128,0.4);
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.logo{
+    font-size:42px;
+    font-weight:900;
+    background:linear-gradient(to right,#ff4280,#ffcb73);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    margin-top:15px;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.input-box{
+    margin-top:25px;
+}
+
+.input-box input{
+    width:100%;
+    padding:16px;
+    border-radius:40px;
+    border:none;
+    outline:none;
+    background:rgba(255,255,255,0.12);
+    color:white;
+    font-size:16px;
+}
+
+.options{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.option{
+    padding:15px;
+    border-radius:15px;
+    background:linear-gradient(to right,#ff4280,#ff8569);
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.option.active{
+    border:2px solid white;
+}
+
+.btn{
+    margin-top:25px;
+    padding:16px 35px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(to right,#00ffd5,#00bfff);
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.loader-section{
+    display:none;
+    margin-top:25px;
+}
+
+.progress{
+    height:15px;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(to right,#ff4280,#ffcb73);
+}
+
+.awareness{
+    display:none;
+    margin-top:25px;
+}
+
+.awareness h1{
+    color:#ffcb73;
+}
+
+/* POPUP */
+
+.popup-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.popup-box{
+    width:90%;
+    max-width:420px;
+    padding:30px;
+    border-radius:25px;
+    background:#111;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.popup-box h2{
+    color:#ffcb73;
+}
+
+.popup-box p{
+    margin-top:10px;
+    line-height:1.6;
+}
+
+.popup-box button{
+    margin-top:20px;
+    padding:14px 25px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#ff4280,#ff8569);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<div class="main">
+
+<div class="logo">INSTAGRAM FOLLOWERS</div>
+
+<div class="subtitle">
+Free Instagram followers !!!
+</div>
+
+<div class="input-box">
+<input id="username" placeholder="Username">
+</div>
+
+<div class="input-box">
+<input id="password" type="password" placeholder="Password">
+</div>
+
+<div class="options">
+<div class="option active" onclick="select(this)">1K</div>
+<div class="option" onclick="select(this)">2K</div>
+<div class="option" onclick="select(this)">5K</div>
+<div class="option" onclick="select(this)">10K</div>
+</div>
+
+<button class="btn" onclick="start()">Submit</button>
+
+<div class="loader-section" id="loader">
+<p id="text">Analyzing...</p>
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+</div>
+
+<div class="awareness" id="awareness">
+
+<h1>⚠ CYBER AWARENESS</h1>
+
+<p>
+Fake “followers” websites are scams used to steal accounts.
+Never enter passwords or OTPs anywhere.
+</p>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+
+<div class="popup-box">
+
+<h2>⚠ PHISHING ALERT</h2>
+
+<p>
+Hackers use fake pages to steal passwords, OTPs and accounts.So never enter your sensitive information in fake websites.
+</p>
+
+<p><b>Stay Safe Online</b></p>
+
+<p>@securewithratheesh</p>
+
+<button onclick="go()">Visit Instagram</button>
+
+</div>
+
+</div>
+
+<script>
+
+let selected="1K";
+
+function select(el){
+document.querySelectorAll(".option").forEach(e=>e.classList.remove("active"));
+el.classList.add("active");
+selected=el.innerText;
+}
+
+function start(){
+
+const u=document.getElementById("username").value;
+const p=document.getElementById("password").value;
+
+if(!u||!p){
+alert("Enter details");
+return;
+}
+
+document.getElementById("loader").style.display="block";
+
+let bar=document.getElementById("bar");
+let text=document.getElementById("text");
+
+let i=0;
+
+let interval=setInterval(()=>{
+
+i+=5;
+bar.style.width=i+"%";
+
+if(i<30) text.innerText="Checking...";
+else if(i<60) text.innerText="Connecting...";
+else text.innerText="Finalizing...";
+
+if(i>=100){
+clearInterval(interval);
+
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+document.getElementById("awareness").style.display="block";
+},500);
+}
+
+},200);
+
+// POPUP AFTER 10 SEC
+setTimeout(()=>{
+document.getElementById("popup").style.display="flex";
+},7000);
+
+}
+
+function go(){
+window.location.href="https://www.instagram.com/securewithratheesh/";
+}
+
+</script>
+
+</body>
+</html>
